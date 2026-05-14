@@ -1,0 +1,71 @@
+{% extends 'gameplay/base.html' %}
+{% load static %}
+{% block title %}Level 1: Festival Safety - Find & Fix{% endblock %}
+{% block content %}
+<input type="hidden" id="next-level-url" value="{% url 'gameplay:level2' %}">
+<input type="hidden" id="next-level-text" value="Next Level: School Playground ➡️">
+<div class="level-header">
+    <h2 class="level-title"><span>🎪</span> Level 1: Community Festival Safety</h2>
+    <div class="level-controls">
+        <button class="btn btn-secondary btn-rounded" onclick="showHint()">💡 Need a Hint?</button>
+    </div>
+</div>
+<div class="progress-container"><div class="progress-bar" style="width:20%;"></div></div>
+<div class="scene-frame">
+    <img src="{% static 'gameplay/images/level1.png' %}?v=2" alt="Community Festival Scene" class="scene-image">
+
+    <!-- H1: Sparking cable bundle at pole BASE — sparks + thick cable where pole meets ground -->
+    <div class="hazard-hotspot" style="top:53%;left:8%;width:115px;height:90px;"
+         data-q="What should be done first?"
+         data-opt-a="A. Touch the cable carefully"
+         data-opt-b="B. Disconnect power and inform an adult"
+         data-opt-c="C. Cover it with paper"
+         data-ans="B"
+         data-explanation="Exposed sparking cables can cause electric shock and fires. Always disconnect power and tell a responsible adult immediately.">
+        <span class="hint-label">⚡ HAZARD!</span></div>
+
+    <!-- H2: Wire leaving pole diagonally toward right — mid-pole junction where wire angles off right -->
+    <div class="hazard-hotspot" style="top:8%;left:10%;width:130px;height:70px;"
+         data-q="What is the safest action?"
+         data-opt-a="A. Stay away and report it"
+         data-opt-b="B. Climb the pole"
+         data-opt-c="C. Pull the cable down"
+         data-ans="A"
+         data-explanation="Damaged overhead wires are extremely dangerous. Always stay far away and report to an adult or authority immediately.">
+        <span class="hint-label">⚡ HAZARD!</span></div>
+
+    <!-- H3: Coiled sparking cable on pavement -->
+    <div class="hazard-hotspot" style="top:80%;left:35%;width:185px;height:80px;"
+         data-q="What should people do?"
+         data-opt-a="A. Step over the wire carefully"
+         data-opt-b="B. Keep people away from the area"
+         data-opt-c="C. Continue walking normally"
+         data-ans="B"
+         data-explanation="Exposed ground cables can electrocute pedestrians. Keep everyone away and report immediately to prevent accidents.">
+        <span class="hint-label">⚡ HAZARD!</span></div>
+
+    <!-- H4: Sparking electrical box near Festival Entrance sign -->
+    <div class="hazard-hotspot" style="top:23%;left:77%;width:105px;height:85px;"
+         data-q="What is the correct safety action?"
+         data-opt-a="A. Ignore the sparks"
+         data-opt-b="B. Turn off power and call maintenance"
+         data-opt-c="C. Pour water on it"
+         data-ans="B"
+         data-explanation="Sparking electrical panels can cause fires. Always turn off power at the source and call qualified maintenance personnel.">
+        <span class="hint-label">⚡ HAZARD!</span></div>
+
+    <!-- H5: Sparking wire end on ground — bottom of cable where it ends on the pavement with sparks -->
+    <div class="hazard-hotspot" style="top:72%;left:89%;width:115px;height:58px;"
+         data-q="What should be done?"
+         data-opt-a="A. Let children continue playing"
+         data-opt-b="B. Remove access and repair the cable"
+         data-opt-c="C. Tape it with paper"
+         data-ans="B"
+         data-explanation="Children should never play near damaged electrical cables. Remove access immediately and have the cable professionally repaired.">
+        <span class="hint-label">⚡ HAZARD!</span></div>
+</div>
+<div class="instructions-bar">
+    <span>🔍 Find all 5 electrical hazards &amp; solve the safety problems! Hazards remaining:</span>
+    <span class="hazards-counter" id="remaining-count">5</span>
+</div>
+{% endblock %}

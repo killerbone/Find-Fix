@@ -1,0 +1,71 @@
+{% extends 'gameplay/base.html' %}
+{% load static %}
+{% block title %}Level 2: School Playground Safety - Find & Fix{% endblock %}
+{% block content %}
+<input type="hidden" id="next-level-url" value="{% url 'gameplay:level3' %}">
+<input type="hidden" id="next-level-text" value="Next Level: Parklands ➡️">
+<div class="level-header">
+    <h2 class="level-title"><span>🛝</span> Level 2: School Playground Safety</h2>
+    <div class="level-controls">
+        <button class="btn btn-secondary btn-rounded" onclick="showHint()">💡 Need a Hint?</button>
+    </div>
+</div>
+<div class="progress-container"><div class="progress-bar" style="width:40%;"></div></div>
+<div class="scene-frame">
+    <img src="{% static 'gameplay/images/level2.png' %}?v=2" alt="School Playground Scene" class="scene-image">
+
+    <!-- H1: Open DB/electrical box on school wall (far left) -->
+    <div class="hazard-hotspot" style="top:22%;left:0%;width:100px;height:100px;"
+         data-q="What is the safest action?"
+         data-opt-a="A. Touch the wires"
+         data-opt-b="B. Close off the area and inform an adult"
+         data-opt-c="C. Leave it open"
+         data-ans="B"
+         data-explanation="Open electrical boxes are dangerous. Never touch exposed wires — close off the area and tell an adult right away.">
+        <span class="hint-label">⚡ HAZARD!</span></div>
+
+    <!-- H2: Long fault cable running from DB across grass toward swings -->
+    <div class="hazard-hotspot" style="top:53%;left:10%;width:200px;height:65px;"
+         data-q="What should children do?"
+         data-opt-a="A. Jump over the cable"
+         data-opt-b="B. Stay away and report it"
+         data-opt-c="C. Step on it carefully"
+         data-ans="B"
+         data-explanation="Damaged cables carry live electricity. Children must stay away and immediately report it to a teacher or adult.">
+        <span class="hint-label">⚡ HAZARD!</span></div>
+
+    <!-- H3: Wire hanging down from pole junction — slightly right of pole top, where wire leaves the post -->
+    <div class="hazard-hotspot" style="top:7%;left:12%;width:95px;height:80px;"
+         data-q="What should happen first?"
+         data-opt-a="A. Continue using the light"
+         data-opt-b="B. Turn off power and repair the wiring"
+         data-opt-c="C. Ignore the damage"
+         data-ans="B"
+         data-explanation="Exposed pole wires can cause electric shock. Turn off power immediately and have the wiring professionally repaired.">
+        <span class="hint-label">⚡ HAZARD!</span></div>
+
+    <!-- H4: Wire/sparks near yellow kid at dome climber — upper-right area of dome structure -->
+    <div class="hazard-hotspot" style="top:38%;left:75%;width:105px;height:75px;"
+         data-q="What is the correct safety choice?"
+         data-opt-a="A. Keep playing nearby"
+         data-opt-b="B. Block access until repaired"
+         data-opt-c="C. Pull the wire away"
+         data-ans="B"
+         data-explanation="Children should stay away from exposed wires. Block access immediately and wait for a professional repair.">
+        <span class="hint-label">⚡ HAZARD!</span></div>
+
+    <!-- H5: Flood light sparking fitting — far right, right on the flood light unit on fence pole -->
+    <div class="hazard-hotspot" style="top:20%;left:90%;width:90px;height:82px;"
+         data-q="What should be done?"
+         data-opt-a="A. Touch the cable with a stick"
+         data-opt-b="B. Inform maintenance immediately"
+         data-opt-c="C. Continue walking near it"
+         data-ans="B"
+         data-explanation="Outdoor damaged cables must be repaired quickly. Inform maintenance immediately — never touch or move damaged wiring yourself.">
+        <span class="hint-label">⚡ HAZARD!</span></div>
+</div>
+<div class="instructions-bar">
+    <span>🔍 Find all 5 electrical hazards &amp; solve the safety problems! Hazards remaining:</span>
+    <span class="hazards-counter" id="remaining-count">5</span>
+</div>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends 'gameplay/base.html' %}
+{% load static %}
+{% block title %}Level 3: Parklands Safety - Find & Fix{% endblock %}
+{% block content %}
+<input type="hidden" id="next-level-url" value="{% url 'gameplay:level4' %}">
+<input type="hidden" id="next-level-text" value="Next Level: Bus Stop ➡️">
+<div class="level-header">
+    <h2 class="level-title"><span>🌳</span> Level 3: Parklands Safety</h2>
+    <div class="level-controls">
+        <button class="btn btn-secondary btn-rounded" onclick="showHint()">💡 Need a Hint?</button>
+    </div>
+</div>
+<div class="progress-container">
+    <div class="progress-bar" style="width:60%;"></div>
+</div>
+<div class="scene-frame">
+    <img src="{% static 'gameplay/images/level3.png' %}?v=2" alt="Parklands Scene" class="scene-image">
+
+    <!-- H1: Torn frayed wires hanging from tree — top-left, two frayed wire ends drooping from tree branch -->
+    <div class="hazard-hotspot" style="top:15%;left:15%;width:160px;height:58px;" data-q="What should children do?"
+        data-opt-a="A. Climb near it" data-opt-b="B. Stay far away" data-opt-c="C. Throw objects at it" data-ans="B"
+        data-explanation="Overhead damaged wires are extremely dangerous. Children must stay far away and immediately inform an adult — never climb, touch, or throw things at overhead wires.">
+        <span class="hint-label">⚡ HAZARD!</span>
+    </div>
+
+    <!-- H2: Street lamp base fault — burnt grate + damaged wires at the very BASE of the lamp post (not near the girl) -->
+    <div class="hazard-hotspot" style="top:53%;left:37%;width:95px;height:72px;" data-q="What makes this dangerous?"
+        data-opt-a="A. Water near electricity" data-opt-b="B. The lamp is too tall" data-opt-c="C. The bench is nearby"
+        data-ans="A"
+        data-explanation="Electricity and water together are extremely dangerous. Water conducts electricity and can cause fatal electric shock to anyone nearby.">
+        <span class="hint-label">⚡ HAZARD!</span>
+    </div>
+
+    <!-- H3: Orange cable behind/near bench — cable on grass to the right of the wooden bench, frayed end visible -->
+    <div class="hazard-hotspot" style="top:83%;left:57%;width:155px;height:58px;" data-q="What should people do?"
+        data-opt-a="A. Step over it" data-opt-b="B. Avoid the area and report it" data-opt-c="C. Pull it aside"
+        data-ans="B"
+        data-explanation="Exposed cables can shock anyone nearby. Avoid the area completely and report to an adult or maintenance — never try to move the cable yourself.">
+        <span class="hint-label">⚡ HAZARD!</span>
+    </div>
+
+    <!-- H4: DB panel next to fountain — far right, rusted electrical panel beside fountain with wires in water -->
+    <div class="hazard-hotspot" style="top:60%;left:86%;width:115px;height:83px;" data-q="What is the safest solution?"
+        data-opt-a="A. Turn off power and repair it" data-opt-b="B. Pour water on it" data-opt-c="C. Ignore it"
+        data-ans="A"
+        data-explanation="Water near damaged electrical equipment is unsafe. The only correct action is to turn off power completely and have it professionally repaired.">
+        <span class="hint-label">⚡ HAZARD!</span>
+    </div>
+
+    <!-- H5: Underground electrical box — bottom-left, open rusted box in the ground with colourful exposed wires -->
+    <div class="hazard-hotspot" style="top:79%;left:10%;width:112px;height:72px;" data-q="What is the safest action?"
+        data-opt-a="A. Open the box further" data-opt-b="B. Stay away and report it" data-opt-c="C. Sit near it"
+        data-ans="B"
+        data-explanation="Damaged electrical boxes expose live wires. Always stay away and report to an adult or maintenance — never open or touch the box.">
+        <span class="hint-label">⚡ HAZARD!</span>
+    </div>
+</div>
+<div class="instructions-bar">
+    <span>🔍 Find all 5 electrical hazards &amp; solve the safety problems! Hazards remaining:</span>
+    <span class="hazards-counter" id="remaining-count">5</span>
+</div>
+{% endblock %}

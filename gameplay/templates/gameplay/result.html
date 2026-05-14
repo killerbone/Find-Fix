@@ -1,0 +1,47 @@
+{% extends 'gameplay/base.html' %}
+{% load static %}
+
+{% block title %}Safety Hero Certificate - Final Results{% endblock %}
+
+{% block header_stats %}
+<div class="stats-panel">
+    <div class="stat-box" style="border-color: var(--accent); color: var(--accent);">
+        <span class="stat-icon">🎓</span>
+        <span>Adventure Completed!</span>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="result-card" style="max-width: 800px; padding: 40px 32px;">
+    <div class="badge-container">
+        <img src="{% static 'gameplay/images/badge.png' %}" alt="Safety Hero Award" class="badge-img" style="width: 180px;">
+    </div>
+
+    <h2 style="font-size: 1.5rem; color: var(--text-light); text-transform: uppercase; letter-spacing: 2px;">
+        Official Certification Awarded To:
+    </h2>
+    
+    <!-- Dynamic Title Badge Slot evaluated by Javascript based on score range -->
+    <h1 class="result-title" id="badge-title-slot" style="font-size: 3rem; margin: 12px 0;">
+        Electrical Safety Hero
+    </h1>
+    
+    <div class="result-score-box">
+        <h4>Total Adventure Score</h4>
+        <div class="final-score-val" id="final-score-display">0</div>
+        <div style="font-size: 0.9rem; color: var(--text-light); margin-top: 4px;">Out of 300 Possible Points</div>
+    </div>
+
+    <div class="description-card" style="margin: 16px auto 32px; padding: 20px; font-size: 1.15rem; line-height: 1.5; background: #F7FAFC;">
+        <p style="font-weight: 700; color: var(--success); margin-bottom: 8px;">🌟 Congratulations, Safety Hero!</p>
+        <p>You successfully explored all 5 indoor locations, detected hidden household and classroom electrical hazards, and chose the smartest safety solutions. Always remember to maintain proper socket loads, replace damaged cables instantly, and keep electrical appliances far away from water sources at home and school!</p>
+    </div>
+
+    <div>
+        <a href="{% url 'gameplay:home' %}" class="btn btn-primary btn-rounded" onclick="startNewGame()">
+            Play Again 🔄
+        </a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends 'gameplay/base.html' %}
+{% load static %}
+{% block title %}Level 5: Town Market Safety - Find & Fix{% endblock %}
+{% block content %}
+<input type="hidden" id="next-level-url" value="{% url 'gameplay:result' %}">
+<input type="hidden" id="next-level-text" value="See Final Certificate 🏆">
+<div class="level-header">
+    <h2 class="level-title"><span>🏪</span> Level 5: Town Market Safety</h2>
+    <div class="level-controls">
+        <button class="btn btn-secondary btn-rounded" onclick="showHint()">💡 Need a Hint?</button>
+    </div>
+</div>
+<div class="progress-container"><div class="progress-bar" style="width:100%;"></div></div>
+<div class="scene-frame">
+    <img src="{% static 'gameplay/images/level5.png' %}?v=2" alt="Town Market Scene" class="scene-image">
+
+    <!-- H1: Exposed extension multiplug — bottom-left near Local Produce, sparking board in puddle -->
+    <div class="hazard-hotspot" style="top:76%;left:22%;width:125px;height:65px;"
+         data-q="What is the safest action?"
+         data-opt-a="A. Remove extra plugs and keep it dry"
+         data-opt-b="B. Add more devices"
+         data-opt-c="C. Ignore the water"
+         data-ans="A"
+         data-explanation="Wet overloaded sockets cause fires and electric shocks. Remove extra plugs, dry the area, and never use electrical devices near water.">
+        <span class="hint-label">⚡ HAZARD!</span></div>
+
+    <!-- H2: DB/panel at fountain base — center, damaged panel at base of fountain with wires near water -->
+    <div class="hazard-hotspot" style="top:51%;left:57%;width:105px;height:65px;"
+         data-q="What makes this unsafe?"
+         data-opt-a="A. Electricity near water"
+         data-opt-b="B. The fountain is too large"
+         data-opt-c="C. The water is cold"
+         data-ans="A"
+         data-explanation="Water increases electrical shock risk dramatically. Electrical equipment near a fountain must be properly waterproofed and maintained.">
+        <span class="hint-label">⚡ HAZARD!</span></div>
+
+    <!-- H3: Street lamp with hanging plugs — right side near Floral Haven, lamp post sparking connection -->
+    <div class="hazard-hotspot" style="top:21%;left:80%;width:82px;height:80px;"
+         data-q="What is the correct solution?"
+         data-opt-a="A. Turn off power and repair it"
+         data-opt-b="B. Leave it sparking"
+         data-opt-c="C. Pour water on it"
+         data-ans="A"
+         data-explanation="Sparking connections can start fires. Turn off power and have a qualified electrician perform the repair safely.">
+        <span class="hint-label">⚡ HAZARD!</span></div>
+
+    <!-- H4: DB near the market gate — top-center, electrical box near Town Square Market arch -->
+    <div class="hazard-hotspot" style="top:28%;left:52%;width:95px;height:75px;"
+         data-q="What should people do?"
+         data-opt-a="A. Keep away and report it"
+         data-opt-b="B. Touch it to check"
+         data-opt-c="C. Ignore it"
+         data-ans="A"
+         data-explanation="Damaged electrical equipment in public spaces is dangerous. Keep everyone away and report to market management immediately.">
+        <span class="hint-label">⚡ HAZARD!</span></div>
+
+    <!-- H5: Sparking wire end — bottom-right corner, exposed sparking wire on the ground -->
+    <div class="hazard-hotspot" style="top:80%;left:81%;width:105px;height:60px;"
+         data-q="What should happen?"
+         data-opt-a="A. Repair and secure the wiring"
+         data-opt-b="B. Leave the wires exposed"
+         data-opt-c="C. Touch the wires carefully"
+         data-ans="A"
+         data-explanation="Exposed public wiring must always be secured. Have qualified electricians repair and encase all exposed wiring.">
+        <span class="hint-label">⚡ HAZARD!</span></div>
+</div>
+<div class="instructions-bar">
+    <span>🔍 Find all 5 electrical hazards &amp; solve the safety problems! Hazards remaining:</span>
+    <span class="hazards-counter" id="remaining-count">5</span>
+</div>
+{% endblock %}

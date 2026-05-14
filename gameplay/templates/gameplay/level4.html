@@ -1,0 +1,71 @@
+{% extends 'gameplay/base.html' %}
+{% load static %}
+{% block title %}Level 4: Bus Stop Safety - Find & Fix{% endblock %}
+{% block content %}
+<input type="hidden" id="next-level-url" value="{% url 'gameplay:level5' %}">
+<input type="hidden" id="next-level-text" value="Next Level: Town Market ➡️">
+<div class="level-header">
+    <h2 class="level-title"><span>🚏</span> Level 4: Bus Stop Safety</h2>
+    <div class="level-controls">
+        <button class="btn btn-secondary btn-rounded" onclick="showHint()">💡 Need a Hint?</button>
+    </div>
+</div>
+<div class="progress-container"><div class="progress-bar" style="width:80%;"></div></div>
+<div class="scene-frame">
+    <img src="{% static 'gameplay/images/level4.png' %}?v=2" alt="Bus Stop Scene" class="scene-image">
+
+    <!-- H1: Post with torn wire — utility pole top-left with sparking damaged wire at its top -->
+    <div class="hazard-hotspot" style="top:15%;left:18%;width:100px;height:62px;"
+         data-q="What should people do?"
+         data-opt-a="A. Stay away and report it"
+         data-opt-b="B. Touch the cable"
+         data-opt-c="C. Pull it lower"
+         data-ans="A"
+         data-explanation="Damaged overhead cables may still carry dangerous electricity. Stay well away and report to emergency services immediately.">
+        <span class="hint-label">⚡ HAZARD!</span></div>
+
+    <!-- H2: Street lamp with wire sticking out — center lamp post base, sparks + puddle -->
+    <div class="hazard-hotspot" style="top:53%;left:34%;width:100px;height:85px;"
+         data-q="What should happen first?"
+         data-opt-a="A. Turn off power and repair it"
+         data-opt-b="B. Ignore the sparks"
+         data-opt-c="C. Spray water on it"
+         data-ans="A"
+         data-explanation="Sparking electrical equipment can start fires. Turn off power immediately and have qualified electricians make the repair.">
+        <span class="hint-label">⚡ HAZARD!</span></div>
+
+    <!-- H3: Underground box on left — bottom-left, broken panel with exposed wires -->
+    <div class="hazard-hotspot" style="top:80%;left:11%;width:108px;height:78px;"
+         data-q="What is the safest response?"
+         data-opt-a="A. Continue walking normally"
+         data-opt-b="B. Report it and avoid the area"
+         data-opt-c="C. Step over carefully"
+         data-ans="B"
+         data-explanation="Exposed underground cables are a hazard. Report to authorities immediately and avoid the area until safely repaired.">
+        <span class="hint-label">⚡ HAZARD!</span></div>
+
+    <!-- H4: Street DB on water — far right, open electrical box sitting in puddle with sparks -->
+    <div class="hazard-hotspot" style="top:65%;left:85%;width:118px;height:80px;"
+         data-q="What is the danger here?"
+         data-opt-a="A. Water conducts electricity"
+         data-opt-b="B. The puddle is dirty"
+         data-opt-c="C. The box is too small"
+         data-ans="A"
+         data-explanation="Water conducts electricity and dramatically increases the risk of electric shock. An electrical box in a puddle is extremely dangerous.">
+        <span class="hint-label">⚡ HAZARD!</span></div>
+
+    <!-- H5: Solar/charging panel on bus shelter — right of shelter, sparking exposed panel slightly down-right -->
+    <div class="hazard-hotspot" style="top:35%;left:75%;width:100px;height:92px;"
+         data-q="What should be done?"
+         data-opt-a="A. Use the charger anyway"
+         data-opt-b="B. Keep people away and repair it"
+         data-opt-c="C. Touch the wires"
+         data-ans="B"
+         data-explanation="Exposed charging stations can electrocute users. Keep everyone away and report it for professional repair immediately.">
+        <span class="hint-label">⚡ HAZARD!</span></div>
+</div>
+<div class="instructions-bar">
+    <span>🔍 Find all 5 electrical hazards &amp; solve the safety problems! Hazards remaining:</span>
+    <span class="hazards-counter" id="remaining-count">5</span>
+</div>
+{% endblock %}
